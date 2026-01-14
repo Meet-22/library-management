@@ -12,10 +12,9 @@ A full-stack library management system built with Symfony (PHP) backend and vani
 ## Tech Stack
 
 **Backend:**
-- Symfony 6.4
-- MySQL
-- Doctrine ORM
-- Lexik JWT Authentication Bundle
+- Symfony 7.0
+- MySQL 8.0
+- PHP 8.2+
 
 **Frontend:**
 - HTML5, CSS3, Vanilla JavaScript

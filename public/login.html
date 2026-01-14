@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Library Management System</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="auth-page">
+    <div class="auth-container">
+        <div class="auth-card">
+            <div class="auth-header">
+                <h1>📚 Library Management</h1>
+                <p>Sign in to your account</p>
+            </div>
+            
+            <div id="alert" class="alert" style="display: none;"></div>
+            
+            <form id="loginForm" class="auth-form">
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input 
+                        type="email" 
+                        id="email" 
+                        name="email" 
+                        placeholder="your.email@example.com"
+                        required
+                    >
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input 
+                        type="password" 
+                        id="password" 
+                        name="password" 
+                        placeholder="Enter your password"
+                        required
+                    >
+                </div>
+                
+                <button type="submit" class="btn btn-primary btn-block" id="loginBtn">
+                    <span class="btn-text">Sign In</span>
+                    <span class="btn-loader" style="display: none;">Signing in...</span>
+                </button>
+            </form>
+            
+            <div class="auth-footer">
+                <p>Don't have an account? <a href="register.html">Register here</a></p>
+            </div>
+            
+            <div class="demo-accounts">
+                <p class="demo-title">Quick Test Accounts:</p>
+                <button class="btn btn-secondary btn-sm" onclick="fillLibrarian()">
+                    👨‍💼 Librarian Demo
+                </button>
+                <button class="btn btn-secondary btn-sm" onclick="fillUser()">
+                    👤 User Demo
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="assets/js/api.js"></script>
+    <script src="assets/js/auth.js"></script>
+    <script>
+        // Quick fill demo accounts
+        function fillLibrarian() {
+            document.getElementById('email').value = 'librarian@library.com';
+            document.getElementById('password').value = 'password123';
+        }
+        
+        function fillUser() {
+            document.getElementById('email').value = 'user@library.com';
+            document.getElementById('password').value = 'password123';
+        }
+    </script>
+</body>
+</html>

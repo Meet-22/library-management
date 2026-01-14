@@ -1,0 +1,45 @@
+version: '3.3'
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: library-app
+    ports:
+      - "8000:80"
+    environment:
+      APP_ENV: prod
+      APP_SECRET: ${APP_SECRET}
+      DATABASE_URL: mysql://library:library@db:3306/library_management?serverVersion=8.0
+      JWT_PASSPHRASE: ${JWT_PASSPHRASE}
+      MAX_ACTIVE_BORROWS: 5
+      BORROW_DURATION_DAYS: 14
+    depends_on:
+      - db
+    volumes:
+      - ./:/var/www/html
+    networks:
+      - library-network
+
+  db:
+    image: mysql:8.0
+    container_name: library-db
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: library_management
+      MYSQL_USER: library
+      MYSQL_PASSWORD: library
+    ports:
+      - "3307:3306"
+    volumes:
+      - db-data:/var/lib/mysql
+    networks:
+      - library-network
+
+volumes:
+  db-data:
+
+networks:
+  library-network:
+    driver: bridge

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Borrowings - Library Management System</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <h2>📚 Library Management</h2>
+            </div>
+            <div class="nav-menu">
+                <a href="dashboard.html" class="nav-link">
+                    <span>📖</span> Books
+                </a>
+                <a href="my-borrowings.html" class="nav-link active">
+                    <span>📋</span> My Borrowings
+                </a>
+                <a href="#" class="nav-link" id="manageLink" style="display: none;">
+                    <span>⚙️</span> Manage Books
+                </a>
+                <div class="nav-user">
+                    <span id="userName">User</span>
+                    <button class="btn btn-sm btn-secondary" onclick="logout()">Logout</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+    
+    <div class="container">
+        <div class="page-header">
+            <h1>My Borrowings</h1>
+            <div class="stats">
+                <div class="stat-card">
+                    <div class="stat-value" id="activeBorrowings">0</div>
+                    <div class="stat-label">Active</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="overdueBorrowings">0</div>
+                    <div class="stat-label">Overdue</div>
+                </div>
+            </div>
+        </div>
+        
+        <div id="alert" class="alert" style="display: none;"></div>
+        
+        <div id="loadingBorrowings" class="loading">
+            <div class="spinner"></div>
+            <p>Loading your borrowings...</p>
+        </div>
+        
+        <div id="borrowingsContainer">
+            <!-- Active Borrowings -->
+            <div class="borrowings-section">
+                <h2>📚 Currently Borrowed</h2>
+                <div id="activeBorrowingsList" class="borrowings-list"></div>
+            </div>
+            
+            <!-- Returned Books -->
+            <div class="borrowings-section">
+                <h2>✅ History</h2>
+                <div id="returnedBorrowingsList" class="borrowings-list"></div>
+            </div>
+        </div>
+        
+        <div id="emptyState" class="empty-state" style="display: none;">
+            <div class="empty-icon">📚</div>
+            <h3>No Borrowings Yet</h3>
+            <p>You haven't borrowed any books. Browse the catalog to get started!</p>
+            <a href="dashboard.html" class="btn btn-primary">Browse Books</a>
+        </div>
+    </div>
+    
+    <script src="assets/js/api.js"></script>
+    <script src="assets/js/borrowings.js"></script>
+</body>
+</html>

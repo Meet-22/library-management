@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Library Management System</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <h2>📚 Library Management</h2>
+            </div>
+            <div class="nav-menu">
+                <a href="dashboard.html" class="nav-link active">
+                    <span>📖</span> Books
+                </a>
+                <a href="my-borrowings.html" class="nav-link">
+                    <span>📋</span> My Borrowings
+                </a>
+                <a href="#" class="nav-link" id="manageLink" style="display: none;">
+                    <span>⚙️</span> Manage Books
+                </a>
+                <div class="nav-user">
+                    <span id="userName">User</span>
+                    <button class="btn btn-sm btn-secondary" onclick="logout()">Logout</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+    
+    <div class="container">
+        <div class="page-header">
+            <h1>Book Catalog</h1>
+            <button class="btn btn-primary" id="addBookBtn" style="display: none;" onclick="showAddBookModal()">
+                + Add New Book
+            </button>
+        </div>
+        
+        <div class="search-filters">
+            <input 
+                type="text" 
+                id="searchInput" 
+                placeholder="🔍 Search books by title, author, or genre..."
+                class="search-input"
+            >
+            <select id="genreFilter" class="filter-select">
+                <option value="">All Genres</option>
+                <!-- Genres populated dynamically from books -->
+            </select>
+        </div>
+        
+        <div id="alert" class="alert" style="display: none;"></div>
+        
+        <div id="loadingBooks" class="loading">
+            <div class="spinner"></div>
+            <p>Loading books...</p>
+        </div>
+        
+        <div id="booksGrid" class="books-grid"></div>
+        
+        <div id="emptyState" class="empty-state" style="display: none;">
+            <div class="empty-icon">📚</div>
+            <h3>No Books Found</h3>
+            <p>Try adjusting your search filters or add new books to the library.</p>
+        </div>
+    </div>
+    
+    <!-- Add/Edit Book Modal -->
+    <div id="bookModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Add New Book</h2>
+                <button class="modal-close" onclick="closeBookModal()">&times;</button>
+            </div>
+            <form id="bookForm" class="modal-form">
+                <input type="hidden" id="bookId">
+                
+                <div class="form-group">
+                    <label for="title">Title *</label>
+                    <input type="text" id="title" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="author">Author *</label>
+                    <input type="text" id="author" required>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="isbn">ISBN * (10 or 13 digits)</label>
+                        <input type="text" id="isbn" placeholder="e.g. 9780134685991 or 0134685997" required>
+                        <small style="color: #6B7280; font-size: 12px;">Must be a valid ISBN-10 or ISBN-13</small>
+                    </div>
+                    <div class="form-group">
+                        <label for="genre">Genre *</label>
+                        <input type="text" id="genre" required>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="copiesTotal">Total Copies *</label>
+                        <input type="number" id="copiesTotal" min="1" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="copiesAvailable">Available Copies *</label>
+                        <input type="number" id="copiesAvailable" min="0" required>
+                    </div>
+                </div>
+                
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeBookModal()">Cancel</button>
+                    <button type="submit" class="btn btn-primary" id="saveBookBtn">Save Book</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <script src="assets/js/api.js"></script>
+    <script src="assets/js/dashboard.js"></script>
+</body>
+</html>

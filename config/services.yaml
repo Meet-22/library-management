@@ -1,0 +1,30 @@
+services:
+    _defaults:
+        autowire: true
+        autoconfigure: true
+        bind:
+            $maxActiveBorrows: '%env(int:MAX_ACTIVE_BORROWS)%'
+            $borrowDurationDays: '%env(int:BORROW_DURATION_DAYS)%'
+
+    App\:
+        resource: '../src/'
+        exclude:
+            - '../src/DependencyInjection/'
+            - '../src/Entity/'
+            - '../src/Kernel.php'
+
+    # Controllers
+    App\Controller\:
+        resource: '../src/Controller/'
+        tags: ['controller.service_arguments']
+
+    # Event Listeners
+    App\EventListener\ExceptionListener:
+        tags:
+            - { name: kernel.event_listener, event: kernel.exception }
+
+when@test:
+    services:
+        _defaults:
+            autowire: true
+            autoconfigure: true
